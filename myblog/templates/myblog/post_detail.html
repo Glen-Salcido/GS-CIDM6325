@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ post.title }} - Telehealth-Lite</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:1rem;color:#111}
+    .container{max-width:760px;margin:0 auto}
+    .meta{color:#666;font-size:.9rem}
+    a{color:#0b66c3;text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <a href="/blog/">&larr; Back to News</a>
+    <h1>{{ post.title }}</h1>
+    <div class="meta">{% if post.published_at %}{{ post.published_at|date:"M j, Y" }}{% endif %}</div>
+    <article>
+      {{ post.body_markdown|linebreaks }}
+    </article>
+  </main>
+</body>
+</html>
