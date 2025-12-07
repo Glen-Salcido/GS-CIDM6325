@@ -1,24 +1,30 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>{{ post.title }} - Telehealth-Lite</title>
-  <style>
-    body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:1rem;color:#111}
-    .container{max-width:760px;margin:0 auto}
-    .meta{color:#666;font-size:.9rem}
-    a{color:#0b66c3;text-decoration:none}
-  </style>
+    <meta charset="UTF-8">
+    <title>{{ post.title }} - Blog</title>
 </head>
 <body>
-  <main class="container" role="main">
-    <a href="/blog/">&larr; Back to News</a>
+    <a href="{% url 'myblog:blog-index' %}">← Back to Blog</a>
     <h1>{{ post.title }}</h1>
-    <div class="meta">{% if post.published_at %}{{ post.published_at|date:"M j, Y" }}{% endif %}</div>
+    <p>
+        <strong>Published:</strong> {{ post.published_at|date:"F j, Y" }}
+        {% if post.author %}<strong>By:</strong> {{ post.author.username }}{% endif %}
+    </p>
+    {% if post.image %}
+      <img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width: 400px; height: auto;">
+    {% endif %}
     <article>
-      {{ post.body_markdown|linebreaks }}
+        <p><strong>{{ post.excerpt }}</strong></p>
+        <div>{{ post.body_markdown|linebreaks }}</div>
     </article>
-  </main>
+    
+    {% if request.user.is_staff %}
+        <hr>
+        <p>
+            <a href="{% url 'myblog:post-edit' post.slug %}">Edit</a> |
+            <a href="{% url 'myblog:post-delete' post.slug %}">Delete</a>
+        </p>
+    {% endif %}
 </body>
 </html>
