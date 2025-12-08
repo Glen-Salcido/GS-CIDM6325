@@ -1,0 +1,8 @@
+/* myblog app-specific styles */
+body {
+    background-color: #f8f9fa;
+}
+.myblog-title {
+    color: #007bff;
+    font-weight: bold;
+}

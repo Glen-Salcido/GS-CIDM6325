@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load blog_extras %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="display-4 text-primary mb-4">Telehealth-Lite West Texas Blog</h1>
+    <form method="get" class="mb-4">
+        <input type="text" name="search" placeholder="Search posts..." value="{{ request.GET.search }}" class="form-control" style="max-width:300px;display:inline-block;">
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+    </form>
+    <div class="row">
+        {% for post in posts %}
+            {% include 'myblog/blog_post_partial.html' %}
+        {% empty %}
+        <div class="col-12">
+            <p class="lead">No blog posts available yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
