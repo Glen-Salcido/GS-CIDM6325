@@ -1,48 +1,45 @@
+
 # Glen-Salcido
+
+## Purpose and Intent
+
+This repository serves as the central workspace for Glen Salcido’s coursework in CIDM 6325 at West Texas A&M University. It contains all major projects, assignments, and supporting materials required for the Masters in Computer Information Systems and Business Analytics. The intent is to provide a somewhat-organized, rubric-compliant, and easily navigable collection of work for review, grading, and future reference.
 
 This is the repo for Glen Salcido's coursework for CIDM 6325 at West Texas A&M University, in fulfillment of a Masters in Computer Information Systems and Business Analytics.
 
-## Repository Structure
+## 📦 Repository Structure
 
 ```
 Glen-Salcido/
-│
-├── .venv/                   # Python virtual environment (not committed)
-├── manage.py                # Django project management script
-├── README.md                # Project overview and instructions
-├── requirements.txt         # Python dependencies
-│
-├── GlenSalcido/             # Django project settings package
-│   ├── __init__.py
-│   ├── asgi.py
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
-├── blog/                    # Example Django app (e.g., blog)
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
-│   ├── migrations/
-│   ├── models.py
-│   ├── tests.py
-│   ├── urls.py
-│   └── views.py
-│
-├── posts/                   # Another Django app (e.g., posts)
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
-│   ├── migrations/
-│   ├── models.py
-│   ├── tests.py
-│   ├── urls.py
-│   └── views.py
-│
-├── Docs/                    # Documentation
-│   └── request_flow.md
-│
-└── static/                  # Static files (CSS, JS, images)
-    └── ...
+├── final_project/           # Main Django telehealth project
+│   ├── analytics/
+│   ├── blog/
+│   ├── Checklist.md
+│   ├── db.sqlite3
+│   ├── Docs/
+│   ├── final_project_rubric.md
+│   ├── manage.py
+│   ├── myblog/
+│   ├── portal/
+│   ├── ReadMe.MD
+│   └── telehealth_lite_wtx/
+├── blog_project/
+│   ├── manage.py
+│   ├── blog_project/
+│   └── ...
+├── Assignments/
+│   └── ...
+├── shared_assets/
+│   └── grading_rubrics.md
+├── db.sqlite3
+├── ETHICS.MD
+├── manage.py
+├── myblog/
+├── PDR.MD
+├── ProjectPitch.MD
+├── README.md
+├── requirements.txt
+├── Test.txt
 ```
+
 

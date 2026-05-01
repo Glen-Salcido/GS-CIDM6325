@@ -2,7 +2,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required, user_passes_test
 from .forms import PostForm, RegisterForm
 def register(request):
-    """User registration view."""
+    """
+    Handle user registration.
+    GET: Display registration form.
+    POST: Validate and create new user, then redirect to login.
+    """
     if request.method == "POST":
         form = RegisterForm(request.POST)
         if form.is_valid():
@@ -17,17 +21,22 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+# =============================
+# Utility Functions
+# =============================
+
 def is_staff(user):
     """Check if user is staff or superuser."""
     return user.is_staff or user.is_superuser
 
+# =============================
+# Public Views
+# =============================
+
 def blog_index(request):
     """
     List all published blog posts.
-    
-    HTTP Flow:
-    Browser → GET /blog/ → URL router → this view → query published posts → 
-    render blog_index.html template → HTML response → Browser
+    GET: Query and display all published posts ordered by published date.
     """
     posts = Post.objects.filter(is_published=True, published_at__lte=timezone.now()).order_by("-published_at")
     logger.info(f"GET {request.path} 200 - Listed {posts.count()} posts")
@@ -36,22 +45,22 @@ def blog_index(request):
 def post_detail(request, slug):
     """
     Display a single published blog post by slug.
-    
-    HTTP Flow:
-    Browser → GET /blog/<slug>/ → URL router extracts slug → this view → 
-    query post by slug → render post_detail.html → HTML response → Browser
+    GET: Retrieve post by slug and display details if published.
     """
     post = get_object_or_404(Post, slug=slug, is_published=True, published_at__lte=timezone.now())
     logger.info(f"GET {request.path} 200 - Viewed post: {post.title}")
     return render(request, "myblog/post_detail.html", {"post": post})
 
+# =============================
+# Staff-Only CRUD Views
+# =============================
+
 def post_create(request):
     """
     Create a new blog post (staff only).
-    
-    HTTP Flow:
-    Browser → GET /blog/create/ → form page OR
-    Browser → POST /blog/create/ with form data → validate → save post → redirect /blog/
+    GET: Display empty post form for creation.
+    POST: Validate and save new post, then redirect to blog index.
+    Only staff or superuser can create posts.
     """
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES)
@@ -73,10 +82,9 @@ def post_create(request):
 def post_edit(request, slug):
     """
     Edit an existing blog post (staff only).
-    
-    HTTP Flow:
-    Browser → GET /blog/<slug>/edit/ → check auth → render form with existing data OR
-    Browser → POST /blog/<slug>/edit/ with updated data → validate → save → redirect post detail
+    GET: Display form with existing post data for editing.
+    POST: Validate and save updates, then redirect to post detail.
+    Only staff or superuser can edit posts.
     """
     post = get_object_or_404(Post, slug=slug)
     
@@ -100,10 +108,9 @@ def post_edit(request, slug):
 def post_delete(request, slug):
     """
     Delete a blog post (staff only).
-    
-    HTTP Flow:
-    Browser → GET /blog/<slug>/delete/ → check auth → render confirmation page OR
-    Browser → POST /blog/<slug>/delete/ → delete post → redirect /blog/
+    GET: Show confirmation page for deletion.
+    POST: Delete post and redirect to blog index.
+    Only staff or superuser can delete posts.
     """
     post = get_object_or_404(Post, slug=slug)
     # Role-based permission: only staff or superuser can delete
